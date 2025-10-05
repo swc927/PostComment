@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Comment by SWC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <h1>Post Comment <span class="brand">by SWC</span></h1>
+    <div class="header-row">
+      <p class="tagline">Post your thoughts then watch the social buzz grow in real time <span class="sparkle">✦</span></p>
+      <button id="notifBell" class="notif" title="Show new activity">
+        🔔 <span id="notifCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="composer">
+      <textarea id="postText" placeholder="Write something uplifting or spicy then press Enter"></textarea>
+      <div class="row">
+        <label>Minimum likes
+          <input id="minLikes" type="number" min="0" value="5">
+        </label>
+        <label>Minimum comments
+          <input id="minComments" type="number" min="0" value="2">
+        </label>
+        <button id="postBtn">Post</button>
+      </div>
+    </section>
+
+    <section id="feed" class="feed"></section>
+  </main>
+
+  <!-- Post template -->
+  <template id="postTemplate">
+    <article class="post">
+      <div class="post-header">
+        <div class="avatar"></div>
+        <div class="meta">
+          <div class="author">You</div>
+          <div class="time"></div>
+        </div>
+        <div class="likes">
+          <span class="like-count">0</span> ❤
+        </div>
+        <button type="button" class="post-delete-btn" title="Delete post">🗑️</button>
+        <span class="new-pill hidden">New 0</span>
+      </div>
+
+      <div class="post-content"></div>
+
+      <ul class="comments"></ul>
+
+      <div class="comment-composer">
+        <input class="comment-input" type="text" placeholder="Write a comment and press Enter">
+      </div>
+    </article>
+  </template>
+
+  <!-- Comment template -->
+  <template id="commentTemplate">
+    <li class="comment" data-id="">
+      <div class="comment-header">
+        <div class="avatar"></div>
+        <div class="meta">
+          <span class="name"></span>
+          <span class="time"></span>
+        </div>
+        <div class="comment-likes">
+          <button class="like-comment-btn" title="Like">❤</button>
+          <span class="comment-like-count">0</span>
+        </div>
+        <button class="reply-btn" title="Reply">Reply</button>
+        <button class="delete-btn" title="Delete">Delete</button>
+      </div>
+      <div class="comment-text"></div>
+
+      <div class="reply-composer hidden">
+        <input class="reply-input" type="text" placeholder="Write a reply and press Enter">
+        <div class="typing hidden">Someone is typing</div>
+      </div>
+
+      <ul class="replies"></ul>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
