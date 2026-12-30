@@ -979,7 +979,7 @@ function renderPost(post) {
     window.__rf_lock = false;
   });
   cInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
+    if (!e.isComposing && e.keyCode !== 229 && e.key === "Enter") {
       e.preventDefault();
       const val = cInput.value.trim();
       if (!val) return;
@@ -1068,7 +1068,7 @@ function renderComment(post, c) {
   });
 
   replyInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
+    if (!e.isComposing && e.keyCode !== 229 && e.key === "Enter") {
       e.preventDefault();
       const val = replyInput.value.trim();
       if (!val) return;
@@ -1208,7 +1208,7 @@ function boot() {
 
   postBtn.addEventListener("click", submit);
   postText.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (!e.isComposing && e.keyCode !== 229 && e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       submit();
     }

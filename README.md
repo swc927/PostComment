@@ -10,3 +10,7 @@ A single file JavaScript app that simulates social media growth for your posts. 
 4. Use the bin icon on a post to delete it.
 
 Data is saved in `localStorage`. To reset, open DevTools and run `localStorage.clear()`.
+
+## Tool update
+
+Keep Enter from submitting unfinished text during Chinese and other IME input.
